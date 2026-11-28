@@ -344,11 +344,16 @@ models.}
 \end{figure}
 
 \paragraph{Tuned classical baseline.} To guard against beating weak baselines, we
-add an order-selected Auto-ARIMA under a \emph{fair} specification (drift matched
-to the integration order, monthly refits like ARIMA/SARIMA, AICc selection on the
-raw $F$ series): mean MASE 0.212 on FAD (median 0.169) and 0.146 on DFF (median
-0.138). Against it, the global deep model keeps a $\approx$16\% mean edge on DFF (BiTCN
-0.122 vs.\ 0.146)---but re-anchoring to the honest floor shrinks the headline to a
+add an Auto-ARIMA that selects the order of each family pilot series by AICc
+($p,q\le 3$, $d\le 1$) on the raw $F$ series, refitted monthly like ARIMA/SARIMA:
+mean MASE 0.212 on FAD (median 0.169) and 0.146 on DFF (median 0.138). Its selection
+was later found to be flawed: candidates were estimated without stationarity or
+invertibility constraints under an initialisation that drops more observations from the
+likelihood as $q$ grows, so it chose $q=3$, the bound of the grid, on every series; its
+drift term was not that of the evaluated model; and the random walk $(0,1,0)$ was not a
+candidate. A re-specified control, frozen before it was run, spreads the order over the
+grid and still does not beat naïve-1 in mean or median MASE on either table. The
+relevant reference for the deep model is therefore the floor, and it gives a
 descriptive near-tie: naïve-1 averages 0.125 on DFF, marginally above the deep model,
 and no registered test separates the two. On FAD the parsimonious leaders stay at 0.167
 (ETS) and 0.171 (Theta), both above the floor. The
@@ -463,7 +468,7 @@ dated origin (vertical marker), and the 12-month forecast with 80\%/95\% bands.}
 The central, defensible message is conservative, an extreme case of the M4/M5
 tradition: on a panel where 45\% of month-over-month movements are zero, the
 random walk is the one-step model to beat, and nothing---parsimonious statistics
-(ETS, Theta, a fairly specified Auto-ARIMA), tuned gradient-boosted trees, or
+(ETS, Theta, an order-selected Auto-ARIMA), tuned gradient-boosted trees, or
 globally trained deep models---beats it with significance. We argue this floor is
 itself the useful finding: benchmarks on this kind of administrative queue data
 that omit the naïve-1 row overstate every trained model. The system's value then

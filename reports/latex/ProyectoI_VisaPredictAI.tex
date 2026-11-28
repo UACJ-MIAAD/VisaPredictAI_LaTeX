@@ -1279,7 +1279,10 @@ la prueba ADF pierde potencia precisamente bajo tendencia fuerte y muestras cort
 alcanza la envolvente de potencia óptima; también confirma la no estacionariedad en
 nivel ($p=0.78$), reforzando de forma más robusta la elección $d=1$. La
 \hyperref[fig:eda_acf]{Figura~\ref*{fig:eda_acf}} muestra la autocorrelación de la serie diferenciada, que
-orienta el orden de ARIMA y SARIMA según el ciclo de Box-Jenkins (identificación, estimación y diagnóstico con Ljung-Box).
+sigue la etapa de identificación del ciclo de Box-Jenkins: con $d=1$ quedan pocos rezagos
+significativos, lo que justifica órdenes bajos. ARIMA y SARIMA usan después un orden único para
+todas las series, no identificado serie por serie; la selección por serie se prueba aparte con
+un control Auto-ARIMA (§2.2).
 
 \begin{figure}[H]
 \centering
@@ -3103,14 +3106,24 @@ Naïve-1 \textit{(piso)} & línea base, por serie & \textit{\factNaiveOneFadMean
 \end{tabular}
 \end{table}
 
-El mejor clásico ajustado completa la lectura: el \textbf{Auto-ARIMA con selección de orden por
-AICc}, re-especificado de forma justa (deriva acorde al orden de integración, reentrenamiento
-mensual y selección sobre la serie F cruda), obtiene MASE media $=\factAutoarimaFadMean$ en FAD
-(mediana $\factAutoarimaFadMedian$) y $\factAutoarimaDffMean$ en DFF (mediana
-$\factAutoarimaDffMedian$). El BiTCN global de DFF ($\factBitcnDffMean$ en media) le saca un
-margen de $\sim$\factDeepDffMarginPct\,\% y queda ligeramente por debajo del naïve-1
-($\factNaiveOneDffMean$), una diferencia \textbf{descriptiva} que ninguna prueba registrada
-contrasta. La prueba de Diebold-Mariano pre-registrada compara al mejor profundo con el mejor
+Un control responde a la objeción de no haber ajustado el orden de ARIMA: un \textbf{Auto-ARIMA}
+que elige $(p,d,q)$ por AICc en cada serie familiar piloto ($p,q\le 3$, $d\le 1$), sobre las
+observaciones F previas al conjunto reservado y con reentrenamiento mensual, obtiene MASE media
+$=\factAutoarimaFadMean$ en FAD (mediana $\factAutoarimaFadMedian$) y $\factAutoarimaDffMean$ en
+DFF (mediana $\factAutoarimaDffMedian$), por encima de la media del naïve-1 en las dos tablas y
+sin superarlo en ninguna serie FAD. Una
+revisión posterior encontró tres defectos en su selección: estimaba los candidatos sin
+restricciones de estacionariedad ni invertibilidad, con una inicialización que deja fuera de la
+verosimilitud más observaciones cuanto mayor es $q$, de modo que eligió $q=3$, el tope de la
+malla, en todas las series; su término de deriva no era el del modelo evaluado; y la caminata
+aleatoria, $(0,1,0)$, no estaba entre los candidatos. Un control re-especificado,
+con la especificación fijada antes de correrlo (la misma clase ARIMA para elegir y evaluar,
+$p,q\le 5$ con la caminata incluida y solo ajustes convergentes e invertibles), reparte el
+orden por la malla y tampoco supera al naïve-1 en media ni en mediana en ninguna tabla
+(material suplementario del artículo en preparación, sección S2). Por eso la referencia para BiTCN en DFF es el
+naïve-1 y no el Auto-ARIMA: BiTCN ($\factBitcnDffMean$ en media) queda ligeramente por debajo del
+naïve-1 ($\factNaiveOneDffMean$), una diferencia \textbf{descriptiva} que ninguna prueba
+registrada contrasta. La prueba de Diebold-Mariano pre-registrada compara al mejor profundo con el mejor
 parsimonioso de cada tabla sobre las series distintas (15 en FAD, 14 en DFF): en FAD el rival es
 el naïve-1, favorecido frente a AutoBiTCN con \textbf{significancia robusta} ($p=0.0003$; con
 PatchTST, $p=0.0015$); en DFF el rival es ARIMA y la ventaja de BiTCN \textbf{no es
@@ -3146,8 +3159,8 @@ muestra la fecha de prioridad.}
 \textit{Confirmación multi-semilla:} ambos resultados se reentrenaron con \textbf{cinco semillas
 independientes}, variando la inicialización de pesos sobre la configuración ganadora. En DFF el
 resultado es \textbf{muy estable}: BiTCN promedia MASE $=\factBitcnDffMean$ con desviación
-$0.0006$ (intervalo de confianza del $95$\,\% $[0.121,\,0.123]$), por debajo del mejor clásico
-afinado (Auto-ARIMA) y, de forma descriptiva, de la media del naïve-1. En FAD, AutoBiTCN
+$0.0006$ (intervalo de confianza del $95$\,\% $[0.121,\,0.123]$), por debajo, de forma descriptiva, de la
+media del naïve-1. En FAD, AutoBiTCN
 promedia $\factAutobitcnFadMean$ con desviación $0.005$ (intervalo $[0.155,\,0.168]$), por debajo
 del par ETS-Theta; su extremo inferior queda bajo el naïve-1 ($\factNaiveOneFadMean$), pero su
 media queda por encima y la prueba de Diebold-Mariano favorece al paseo aleatorio. La variación
@@ -3563,8 +3576,8 @@ confirmación independiente ($\factTuningAccepted$ de $\factTuningGroups$ grupos
 a los árboles a encabezar la selección, sin bajar del piso en el conjunto reservado. (iii) Los
 profundos globales optimizados encabezan a los entrenados en FAD (AutoBiTCN,
 $\factAutobitcnFadMean$, empatado con AutoTiDE y con ventaja descriptiva sobre ETS/Theta) y
-BiTCN es muy estable en DFF ($\factBitcnDffMean$, $\sim$\factDeepDffMarginPct\,\% mejor que un
-Auto-ARIMA justo); en FAD la prueba de Diebold-Mariano favorece al paseo aleatorio con
+BiTCN es muy estable en DFF ($\factBitcnDffMean$, apenas por debajo del naïve-1 y sin prueba que
+lo respalde); en FAD la prueba de Diebold-Mariano favorece al paseo aleatorio con
 significancia robusta, y en DFF ninguna prueba registrada respalda la ventaja descriptiva de
 BiTCN sobre el naïve-1 (su contraste pre-registrado, contra ARIMA, no es significativo). (iv)
 Los conjuntos fuertes tampoco rompen el piso e \textbf{incorporan al naïve-1 como miembro} en la
@@ -3999,18 +4012,18 @@ componente, fijados antes del conjunto de prueba reservado. La búsqueda de
 hiperparámetros (Optuna) usa exclusivamente validación interna sobre el tramo de
 entrenamiento, sin tocar los 24 meses del conjunto reservado.}
 \label{tab:hparams}
-\begin{tabular}{@{}p{4.2cm} p{9.3cm}@{}}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{4.2cm} >{\RaggedRight\arraybackslash}p{9.3cm}@{}}
 \toprule
 \rowcolor{uacjblue!15}
 \textbf{Componente} & \textbf{Configuración} \\ \midrule
 Validación \textit{walk-forward} & conjunto reservado 24 meses, paso 1 mes, reajuste por origen \\
 Escala de la MASE & naïve estacional, periodo $m=12$, solo entrenamiento \\
-ARIMA / SARIMA & orden por AIC; estacionalidad $m=12$ \\
-ETS & tendencia amortiguada; estacionalidad $m=12$ \\
-Árboles (XGBoost/LightGBM/CatBoost) & sobre 1.\textsuperscript{a} diferencia; rezagos + calendario \\
-Deep global (BiTCN, TiDE) & ventana 36, máx.\ 800 pasos, 1.\textsuperscript{a} diferencia, norma por serie, pérdida MAE \\
-AutoModels (HPO) & búsqueda Optuna, 15 ensayos, muestreo TPE con semilla \\
-Chronos & zero-shot, contexto 36 (sin entrenamiento) \\
+ARIMA / SARIMA & orden fijo: ARIMA$(2,1,2)$, SARIMA$(1,1,1)(1,0,1)_{12}$; control Auto-ARIMA por AICc (§2.2) \\
+ETS & sin estacionalidad; tendencia nula, aditiva o amortiguada, elegida por AICc \\
+Árboles (XGBoost, LightGBM, CatBoost) & sobre 1.\textsuperscript{a} diferencia; rezagos + calendario \\
+Deep global (BiTCN, TiDE) & ventana 36 meses (FAD) o 18 (DFF), máx.\ 800 pasos, 1.\textsuperscript{a} diferencia, norma por serie, pérdida MAE \\
+AutoModels (HPO) & búsqueda Optuna, 40 ensayos por modelo, muestreo TPE con semilla; ventana en $\{18, 24, 36\}$ \\
+Chronos & zero-shot, contexto = toda la historia previa a cada origen (sin entrenamiento) \\
 Intervalos de predicción & conformes al $95$\,\%; ACI con tasa de adaptación $\gamma=0.01$ (elegida en calibración) \\
 Multi-semilla & 5 semillas (inicialización + búsqueda) \\
 \bottomrule
