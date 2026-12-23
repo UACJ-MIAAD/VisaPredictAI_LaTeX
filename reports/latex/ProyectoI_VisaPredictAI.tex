@@ -598,7 +598,7 @@ $y_{p,c,b,t}$ y carga en el almacén dimensional en estrella.}
 Los datos se consolidan en un panel largo y se cargan en un almacén dimensional en
 estrella (DuckDB) cuyas restricciones de clave e integridad actúan como contrato de
 calidad. El conjunto resultante comprende \textbf{\factNSeriesStructural{} series} y \textbf{\factNObsFmt{}
-filas} en el rango \textbf{dic-2001 a 2027}, con una cobertura a nivel de boletín
+filas} en el rango \textbf{dic-2001 a ene-2027}, con una cobertura a nivel de boletín
 del 100\,\% (\factNMonths{} de \factNMonths{} meses; los cinco boletines retirados de la fuente oficial se
 recuperaron manualmente del archivo histórico y se integraron a las instantáneas congeladas).
 La \hyperref[fig:csv_panel]{Figura~\ref*{fig:csv_panel}} muestra el panel en formato \textit{tidy} (largo): cada fila es una
@@ -1575,7 +1575,7 @@ comparación predictiva se decide con el protocolo temporal de evaluación.
 
 \subsubsection{Caracterización retrospectiva de la dificultad por serie}
 
-Con muestras de 136--\factNMonths{} observaciones por serie, el conjunto unido de
+Con una cobertura de 136 meses en DFF y \factNMonths{} en FAD, el conjunto unido de
 características de caracterización (catch22 y descriptores de pronóstico y de diagnóstico) se
 somete a un análisis formal de relevancia en dos pasos: un filtro de relevancia univariada con
 corrección de multiplicidad de Benjamini-Yekutieli (el patrón del algoritmo FRESH \cita{20}), que
@@ -3254,10 +3254,10 @@ y la cobertura empírica del intervalo al $95$\,\% desciende de 0.97 a 0.88.}
 \sinhuerfano
 \paragraph{Evidencia servida en vivo.} En el corte de enero de 2027 se habían calificado
 \factLivePairsScoredFmt{} pronósticos servidos en vivo, la mayoría a horizontes de uno a tres meses: MAE de 178 días, MASE de 0.54 y
-cobertura del intervalo al $95$\,\% de 0.86 (intervalo de confianza del $95$\,\%
-$[0.84,\,0.88]$), por debajo del nominal. Por pares contra la sombra, el campeón FAD
+cobertura del intervalo al $95$\,\% de 0.86 (intervalo de Wilson del $95$\,\%
+$[0.84,\,0.88]$, que supone pares independientes), por debajo del nominal. Por pares contra la sombra, el campeón FAD
 obtiene MASE 0.448 frente a 0.488 de naïve-1 (808 pares) y el campeón DFF 0.670 frente a 0.748
-(526 pares; en DFF la sombra registrada combina naïve-1 y la mediana de SARIMA, ETS y Theta). A un
+(526 pares; en DFF los pares incluyen dos versiones de la sombra: naïve-1 y la mediana de SARIMA, ETS y Theta). A un
 mes la sombra es mejor en ambas tablas, de dos a seis meses gana el campeón y más allá las
 muestras son todavía mínimas:
 diferencias descriptivas que alimentan la decisión prospectiva de promoción, no una prueba
