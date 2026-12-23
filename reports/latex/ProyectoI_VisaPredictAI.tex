@@ -774,7 +774,7 @@ entonces, una compuerta exige que cada tabla, a partir de abril de 2005, conteng
 en las cinco áreas de cargabilidad. La misma revisión reclasificó 15 celdas de EB-5 (agosto de 2005, diciembre
 de 2006 y febrero de 2007), todas vigentes, que un guion partido en la etiqueta había llevado de EB5\_TEA a
 EB5\_RC; el total no cambia. Los resultados de la campaña retrospectiva se calcularon con el
-panel anterior: los 24 meses del hold-out no contienen celdas restauradas, pero sí las contiene una parte de
+panel anterior: los 24 meses del conjunto reservado no contienen celdas restauradas, pero sí las contiene una parte de
 la historia con la que se entrenaron los modelos.
 
 \begin{table}[htbp]
@@ -1262,7 +1262,7 @@ resultados.
 conviene dimensionar su distancia. La \hyperref[fig:eda_brecha]{Figura~\ref*{fig:eda_brecha}} compara, serie por
 serie, el atraso vigente según cada tabla en el boletín más reciente: el calendario
 de presentación (DFF) antecede sistemáticamente a la acción final (FAD), con una
-brecha mediana cercana a un año y un máximo de 4.2 años (China, EB-5 no reservada). La
+brecha mediana de entre siete y ocho meses y un máximo cercano a 3.75 años (China, EB-5 no reservada). La
 brecha no es constante entre series, lo que confirma que las dos tablas son procesos
 relacionados pero no intercambiables.
 
@@ -1289,7 +1289,7 @@ la prueba ADF pierde potencia precisamente bajo tendencia fuerte y muestras cort
 (el escenario de este panel), se añade la prueba DF-GLS de Elliott-Rothenberg-Stock
 \cita{14}, que aplica un \textit{detrending} por mínimos cuadrados generalizados y
 alcanza la envolvente de potencia óptima; también confirma la no estacionariedad en
-nivel ($p=0.78$), reforzando de forma más robusta la elección $d=1$. La
+nivel ($p=0.82$), reforzando de forma más robusta la elección $d=1$. La
 \hyperref[fig:eda_acf]{Figura~\ref*{fig:eda_acf}} muestra la autocorrelación de la serie diferenciada, que
 sigue la etapa de identificación del ciclo de Box-Jenkins: con $d=1$ quedan pocos rezagos
 significativos, lo que justifica órdenes bajos. ARIMA y SARIMA usan después un orden único para
@@ -1532,7 +1532,7 @@ descriptores, con predominio de tendencia frente a estacionalidad. En cuanto a a
 forma, Ljung-Box (24 rezagos) rechaza el ruido blanco en las 25 series ($p < 0.001$ en todas):
 hay estructura temporal que un modelo puede aprovechar. La distribución de los avances es
 marcadamente no gaussiana: la asimetría es mayoritariamente negativa (las retrogresiones
-generan colas izquierdas) y la curtosis es extrema (entre 20.6 y 101.2), lo que señala eventos
+generan colas izquierdas) y la curtosis de exceso es extrema (entre 20.6 y 101.2), lo que señala eventos
 atípicos frecuentes.
 
 \begin{figure}[htbp]
@@ -1698,7 +1698,7 @@ piloto &
 Los modelos autorregresivos tienen señal; el orden se orienta con la autocorrelación de la serie
 diferenciada \\
 Avances asimétricos y de cola pesada (asimetría negativa en 20 de las 25 series, curtosis de
-hasta 104) &
+exceso de hasta 101.2) &
 \hyperref[fig:eda_dist]{Figuras~\ref*{fig:eda_dist}}, \ref{fig:eda_violin_c} y~\ref{fig:eda_violin_cat} &
 Sin supuesto gaussiano: métricas robustas e intervalos por cuantiles empíricos, no por
 desviación estándar \\
@@ -1722,8 +1722,8 @@ retardo cero &
 \hyperref[fig:eda_corr2]{Figuras~\ref*{fig:eda_corr2}} y~\ref{fig:eda_leadlag} &
 Ningún área es indicador adelantado de otra; se conserva la opción de modelos globales dentro del
 grupo mundial \\
-Tablas no intercambiables: la brecha entre DFF y FAD tiene mediana cercana a un año y llega a
-4.2 años &
+Tablas no intercambiables: la brecha entre DFF y FAD tiene mediana de entre siete y ocho meses y llega a
+casi 3.75 años &
 \hyperref[fig:eda_brecha]{Figura~\ref*{fig:eda_brecha}} &
 FAD y DFF se entrenan y se evalúan por separado, y nunca se comparan como si midieran lo mismo \\
 Con este protocolo, de \feFactSelIn{} descriptores candidatos
@@ -3235,8 +3235,8 @@ por lo que el registro se lee como orientativo hasta regenerarlas con el código
 desde el despliegue de julio de 2026 el flujo automático congela cada añada al emitirla, de modo
 que la evidencia genuinamente prospectiva se acumula con cada corte (mientras la fuente rechace
 la descarga automática, a través de la ingesta semiautomática de la Sección~2.3). A un paso el
-error es mínimo, el territorio donde el naïve-1 es el rival a vencer; hasta doce meses crece de
-forma ordenada mientras la cobertura del intervalo al $95$\,\% desciende. El registro no incluye
+error es mínimo, el territorio donde el naïve-1 es el rival a vencer; hasta doce meses tiende a
+crecer mientras la cobertura del intervalo al $95$\,\% tiende a descender. El registro no incluye
 al naïve-1, cuya predicción es \textit{constante}, sobre los mismos pares, de modo que la ventaja
 a horizontes largos frente a esa línea base no está contrastada (limitación~iv). En conjunto el
 registro promedia MASE $\factProspMase$ y MAE $\factProspMaeDays$ días.
@@ -3246,8 +3246,8 @@ registro promedia MASE $\factProspMase$ y MAE $\factProspMaeDays$ días.
 \caption[Desempeño por horizonte del registro de evaluación]{Registro de evaluación del
 sistema (\textit{backfill} congelado en junio de 2026, antes del relleno causal de huecos: en los orígenes que caen dentro de un hueco heredó la interpolación bidireccional, cuyo extremo futuro los alcanzaba;
 pronósticos calificados contra el corte publicado después;
-\factProspNScoredFmt{} evaluaciones). El error crece de forma ordenada con el horizonte
-y la cobertura empírica del intervalo al $95$\,\% desciende de 0.97 a 0.88.}
+\factProspNScoredFmt{} evaluaciones). El error tiende a crecer con el horizonte
+y la cobertura empírica del intervalo al $95$\,\% pasa de 0.97 a un mes a 0.88 a doce.}
 \label{tab:prospectivo_horizonte}
 \begin{tabular}{cccc}
 \toprule
@@ -3272,7 +3272,8 @@ $[0.84,\,0.88]$, que supone pares independientes), por debajo del nominal. Por p
 obtiene MASE 0.451 frente a 0.491 de naïve-1 (808 pares) y el campeón DFF 0.670 frente a 0.747
 (526 pares; en DFF los pares incluyen dos versiones de la sombra: naïve-1 y la mediana de SARIMA, ETS y Theta). A un
 mes la sombra es mejor en ambas tablas, de dos a seis meses gana el campeón y más allá las
-muestras son todavía mínimas:
+muestras son todavía mínimas. A cinco y seis meses, con 80 pronósticos cada uno, el error del campeón supera
+la escala (MASE de 1.23 en ambos) y la cobertura del intervalo al $95$\,\% baja a 0.65 y 0.66. Son
 diferencias descriptivas que alimentan la decisión prospectiva de promoción, no una prueba
 confirmatoria.
 
