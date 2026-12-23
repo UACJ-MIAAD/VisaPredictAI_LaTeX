@@ -74,7 +74,7 @@ degrading smoothly from one to twelve months ahead while remaining below~1 on th
 in-sample seasonal-naïve MASE scale at every horizon. 95\% prediction intervals
 attain 0.92 empirical coverage (under the nominal level, reported as such); the
 deployed bands are calibrated per horizon from the ledger's own realized errors.
-Our headline finding is a floor that most published comparisons omit: with 45\% of
+Our headline finding is a floor that most published comparisons omit: with 46\% of
 month-over-month movements equal to zero, the naïve-1 forecaster (repeat the last
 published cutoff---a random walk) is the model to beat at one step, and \emph{no}
 trained model---parsimonious, tree-based, or deep---beats it with statistical
@@ -106,7 +106,7 @@ later.
 This paper addresses that gap with three contributions:
 \begin{enumerate}
   \item A \textbf{public, audited multi-series panel} $y_{p,c,b,t}$ (priority-date
-  days since a fixed epoch) covering 194 structural series and 27{,}911
+  days since a fixed epoch) covering 194 structural series and 28{,}511
   observations (Sec.~\ref{sec:data}), built from State-Department HTML frozen for
   reproducibility, with an explicit Current/Final/Unavailable regime annotation.
   \item A \textbf{per-series forecasting benchmark} under an audited expanding
@@ -176,11 +176,11 @@ regime transitions---an explicit scope limitation. To prevent target leakage,
 enforced by database constraints.
 
 The homogeneous monthly series the pipeline reconstructs spans
-\textbf{December~2001--December~2026} (301 months, complete: five bulletins withdrawn from
+\textbf{December~2001--January~2027} (302 months, complete: five bulletins withdrawn from
 the official site were recovered from the historical archive); FAD have been
 published since 1992, but the continuous machine-readable series begins in 2001
 (the 1992--2001 period is reserved for future archival integration). The panel contains
-\textbf{194 structural series and 28{,}361 observations}; of these, 136 series have
+\textbf{194 structural series and 28{,}511 observations}; of these, 136 series have
 at least one $F$ observation and \textbf{74 have $\geq$84 $F$ observations}
 (initial window plus hold-out) and are thus fully evaluable. We report results on
 the evaluable subset and never claim to ``model 194 series.'' Raw HTML is frozen in
@@ -466,7 +466,7 @@ dated origin (vertical marker), and the 12-month forecast with 80\%/95\% bands.}
 \label{sec:discussion}
 
 The central, defensible message is conservative, an extreme case of the M4/M5
-tradition: on a panel where 45\% of month-over-month movements are zero, the
+tradition: on a panel where 46\% of month-over-month movements are zero, the
 random walk is the one-step model to beat, and nothing---parsimonious statistics
 (ETS, Theta, an order-selected Auto-ARIMA), tuned gradient-boosted trees, or
 globally trained deep models---beats it with significance. We argue this floor is
