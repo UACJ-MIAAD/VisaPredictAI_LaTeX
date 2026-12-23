@@ -63,7 +63,7 @@ per-country, per-category priority-date cutoffs govern the immigrant-visa queue
 for millions of applicants, yet no open, systematically evaluated forecasting
 resource exists. We contribute (i)~a public, audited multi-series panel of
 priority dates (195 structural series; country $\times$ category $\times$ table
-$\times$ month; December~2001--2026), (ii)~a per-series benchmark of forecasting
+$\times$ month; December~2001--January~2027), (ii)~a per-series benchmark of forecasting
 models under an audited expanding walk-forward, and (iii)~a \emph{prospective}
 evaluation protocol that scores forecasts built only from information available at
 a dated origin against the cutoffs actually published afterwards---to date an
@@ -110,16 +110,15 @@ This paper addresses that gap with three contributions:
   observations (Sec.~\ref{sec:data}), built from State-Department HTML frozen for
   reproducibility, with an explicit Current/Final/Unavailable regime annotation.
   \item A \textbf{per-series forecasting benchmark} under an audited expanding
-  walk-forward (Sec.~\ref{sec:eval}), origin-causal by design, with the causal
-  gap-fill correction applied in code and a results re-derivation pending,
+  walk-forward (Sec.~\ref{sec:eval}), origin-causal by design and re-derived in October~2026 with the causal gap fill,
   comparing parsimonious statistical models, globally trained neural models, and
   gradient-boosted trees.
   \item A \textbf{prospective evaluation protocol} (Sec.~\ref{sec:prospective})
   that archives each forecast with its origin and scores it against subsequently
   published cutoffs---an out-of-sample measure reported alongside (not in place
-  of) the retrospective walk-forward signal. The ledger scored to date is an
-  origin-truncated \emph{backfill}; genuinely live vintages accumulate since the
-  mid-2026 deployment.
+  of) the retrospective walk-forward signal. The headline results use an
+  origin-truncated \emph{backfill}; the live vintages accrued since the
+  mid-2026 deployment are reported separately.
 \end{enumerate}
 We deliberately frame this as an \emph{application} contribution: the dataset and
 the prospective protocol, not a new model. An auditable web interface to the
@@ -188,8 +187,8 @@ at least one $F$ observation and \textbf{74 have $\geq$84 $F$ observations}
 the evaluable subset and never claim to ``model 195 series.'' Raw HTML is frozen in
 object storage so the panel rebuilds byte-for-byte offline. Diversity-Visa data are
 maintained as a \emph{separate} rank-valued fact, not a predictive target.
-The October operational update adds 150 cells without changing previous rows;
-the retrospective campaign results below retain their September~2026 data cut.
+The monthly updates after the campaign (October~2026 to January~2027) add 150 cells each without
+changing earlier values; the retrospective campaign results below retain their September~2026 data cut.
 
 \subsection{Models}
 \label{sec:models}
@@ -292,7 +291,7 @@ metric (0.107) but not the hold-out. Locally trained neural models, once re-spec
 competitive but never below the floor. Trained \emph{globally} (across series, on
 differenced and per-series-normalized targets, with architecture in the
 hyper-parameter search), deep models improve further: on FAD an AutoBiTCN
-configuration reaches mean MASE $0.163$, below ETS/Theta, yet still above naïve-1. On
+configuration reaches mean MASE $0.163$ (scaled on the restored panel; $0.162$ in the original campaign), below ETS/Theta, yet still above naïve-1. On
 DFF, BiTCN reaches mean MASE $0.122$, ahead of the tuned classical baselines and
 marginally below naïve-1's $0.125$ mean---a descriptive difference that no registered
 test assesses (its pre-registered Diebold--Mariano comparison is against ARIMA and is
@@ -374,11 +373,10 @@ selection, not the real-world quality of a forecast issued today. We therefore
 as bulletins are published, score it against the cutoff actually observed.
 Historical origins were seeded as an origin-truncated historical \emph{backfill}
 (see the scope paragraph below); since the mid-2026 deployment each monthly vintage
-is frozen at emission time by the automated pipeline. To be precise about the
-evidence available to date: the scored ledger is that origin-truncated historical
-backfill---2{,}944 scored forecasts from three effective origin vintages, with zero
-live champion--challenger pairs at the audit cutoff---and we therefore make no claim
-about live serving performance.
+is frozen at emission time by the automated pipeline. We keep two bodies of evidence apart. The results below use the origin-truncated historical
+backfill: 2{,}944 scored forecasts from three origin vintages. The live record, still short, holds
+1{,}334 scored champion--challenger pairs from seven origins through January~2027 and is
+reported separately at the end of this section.
 
 \paragraph{Aggregate behavior.} Over \textbf{2{,}944} scored
 forecasts (Table~\ref{tab:prospective}), the mean absolute error is
@@ -409,18 +407,23 @@ The disjoint-split--calibrated 80\% band attains 0.81 out-of-sample coverage. Pe
 table, FAD intervals are better calibrated (0.95) than the shorter, shock-prone DFF
 series (0.89).
 
-\paragraph{Scope of the prospective set.} The ledger lists ten origin vintages, but
-only three recent origins (2024-07, 2025-01, 2025-07) contribute scored forecasts;
-the others originate from series whose last $F$ observation predates the window and
-contribute none. We report the effective vintage count explicitly. These vintages
-are \emph{origin-truncated backfills}---each model and its calibration are truncated
-to the origin---but a backfill is \emph{not} identical to having served the forecast
-in real time; going forward the ledger accumulates genuinely live vintages.
+\paragraph{Scope of the prospective set.} The ledger lists 15 origin vintages, of which ten contribute scored forecasts:
+three backfilled origins (2024-07, 2025-01, 2025-07) and seven live ones; the others
+come from series whose last $F$ observation predates the window. The backfilled vintages
+are truncated to their origin, but they were frozen in June~2026, before the causal gap fill:
+origins that fall inside a gap inherited a two-sided interpolation (105 of the 2{,}944 cases).
+Nor is a backfill identical to having served the forecast in real time.
+
+\paragraph{Live record.} Through January~2027, the 1{,}334 live forecasts, most of them one to
+three months ahead, have a mean absolute error of 178~days, MASE 0.54, and 0.86 coverage of the
+95\% interval, below nominal. Against the shadow forecasts, the champion's MASE is 0.451 versus 0.491 on
+FAD (808 pairs) and 0.670 versus 0.747 on DFF (526 pairs); at one month the shadow is better in
+both tables. These differences are descriptive: pairs overlap across origins and series.
 
 \begin{table}[t]
 \centering
 \caption{Prospective evaluation (origin-truncated forecasts vs.\ published
-cutoffs; an origin-truncated backfill to date).
+cutoffs; backfilled vintages only).
 Coverage is empirical; nominal levels are 0.80 and 0.95. The 80\% band is
 calibrated on a disjoint vintage split; ``cov$_{80}$ held-out'' is its
 out-of-sample coverage.}
@@ -503,9 +506,9 @@ decision. Segmenting by stability, on its own, does not change who wins at one s
 quantiles, not a multi-step guarantee; observed 95\% coverage falls from
 $\approx$0.97 to $\approx$0.88 across horizons in the scored vintages, and the
 per-horizon recalibration is validated on held-out vintages only. (2)~The effective
-prospective sample is three recent vintages; broader temporal coverage will accrue
-as live vintages accumulate, including the naïve-1 shadow vintages needed to settle
-the multi-horizon champion-vs-floor question. (3)~\textbf{Pseudo-replication is
+backfilled sample is three recent vintages, and the seven live ones are still
+concentrated at one to three months ahead; the multi-horizon champion-vs-floor question
+stays open until longer live horizons mature. (3)~\textbf{Pseudo-replication is
 severe for DFF}: when a world cutoff is shared, the ``All-Chargeability'' row is
 identical to the per-country rows, so the $\approx$25 DFF family series reduce to
 only $\approx$14 distinct series; DFF conclusions therefore rest on a small
@@ -529,8 +532,8 @@ only.
 
 We release an open, audited multi-series panel of U.S. Visa Bulletin priority dates
 and an audited \emph{prospective} evaluation protocol that scores
-origin-truncated forecasts against subsequently published cutoffs (a backfill to
-date; live vintages accrue since deployment). The honest out-of-sample accuracy
+origin-truncated forecasts against subsequently published cutoffs (a backfill, with
+the still-short live record reported apart). The honest out-of-sample accuracy
 (MAE~146~days, MASE~0.348, below~1 on the in-sample seasonal-naïve scale at every
 horizon) and the
 finding that, at one step, \emph{no} trained model significantly beats the
