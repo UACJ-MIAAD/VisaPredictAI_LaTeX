@@ -1235,7 +1235,7 @@ pero sí debe tolerar sin degradarse.
 \centering
 \includegraphics[width=\textwidth]{eda3_g04_retros.pdf}
 \caption[Cronología de las retrogresiones del panel]{Las \factNRetroEvents{} retrogresiones del panel
-completo (2001--2026): cada punto es un mes en que la fecha de una serie retrocedió;
+completo (2001--2027): cada punto es un mes en que la fecha de una serie retrocedió;
 el tamaño es proporcional a la magnitud. Se anotan los cinco episodios mayores.}
 \label{fig:eda_retros}
 \end{figure}
@@ -1544,7 +1544,7 @@ frente a la estacionalidad.}
 
 \subsubsection{Cambios de régimen frente a anomalías puntuales}
 
-El conteo de la columna ``Atípicos'' (28--84) proviene de un $z$-score robusto por
+El conteo de la columna ``Atípicos'' (27--83) proviene de un $z$-score robusto por
 punto y, por sí solo, confunde dos fenómenos distintos. Un diagnóstico de mayor nivel
 los separa: por un lado, los \textbf{cambios de régimen} (desplazamientos estructurales
 duraderos) se detectan con el algoritmo PELT (\textit{Pruned Exact Linear Time})
@@ -3076,7 +3076,7 @@ agrupamiento y normalización por serie, en campañas \textbf{multi-semilla} con
 hiperparámetros por arquitectura, ejecutadas en una \textbf{unidad de procesamiento gráfico (\textit{Graphics Processing Unit}, GPU) en la nube} (instancia efímera
 NVIDIA A10G); el Apéndice~A.4 documenta la infraestructura reproducible y extiende la
 evaluación a horizontes de hasta cinco años. En la campaña causal, las configuraciones globales
-re-derivadas (cinco semillas) quedan entre $0.175$ y $0.18$ en FAD
+re-derivadas (cinco semillas) quedan entre $0.176$ y $0.182$ en FAD
 (\hyperref[tab:global_deep]{Tabla~\ref*{tab:global_deep}}), a la altura de los mejores modelos por serie, y la
 \textbf{optimización con la arquitectura en el espacio de búsqueda} (búsqueda única con parada
 temprana, sin tocar el conjunto reservado, y la ganadora reentrenada con cinco semillas) lleva a
@@ -3093,7 +3093,8 @@ TimesNet y TimeMixer se exploraron en campañas previas y no se re-derivaron, po
 DeepAR diverge numéricamente y también se omite. MASE del conjunto reservado; el listón
 parsimonioso es ETS/Theta $=\factEtsFadMean$--$\factThetaFadMean$ y el piso ingenuo es el naïve-1
 ($\factNaiveOneFadMean$). El mejor profundo optimizado queda por debajo del listón parsimonioso pero
-por encima del piso (validación multi-semilla más abajo).}
+por encima del piso (validación multi-semilla más abajo). Las filas profundas se recalcularon con el
+panel corregido; ETS, Theta y naïve-1 conservan los valores sellados de la campaña.}
 \label{tab:global_deep}
 % MASE de vp_model.eval_neuralforecast.eval_global_deep('FAD') restringida a las variantes del tar
 % sellado de la campaña causal (camp_levels, camp_diff, camp_diffls, camp_auto; cinco semillas),
@@ -3103,12 +3104,12 @@ por encima del piso (validación multi-semilla más abajo).}
 \toprule
 \rowcolor{uacjblue!15}
 \textbf{Modelo / configuración} & \textbf{Técnica} & \textbf{\shortstack{MASE\\reservado}} \\ \midrule
-PatchTST & global, nivel & 0.175 \\
-BiTCN & global, diferencia & 0.178 \\
-BiTCN & + norma por serie & 0.179 \\
-TiDE & global, diferencia & 0.180 \\
-N-HiTS & global, nivel & 0.180 \\
-AutoTiDE & + optimización (arquitectura, Optuna) & 0.162 \\ \midrule
+PatchTST & global, nivel & 0.176 \\
+BiTCN & global, diferencia & 0.180 \\
+BiTCN & + norma por serie & 0.180 \\
+TiDE & global, diferencia & 0.181 \\
+N-HiTS & global, nivel & 0.182 \\
+AutoTiDE & + optimización (arquitectura, Optuna) & 0.163 \\ \midrule
 \rowcolor{uacjyellow!25}
 AutoBiTCN & + optimización (arquitectura, Optuna) & \textbf{\factAutobitcnFadMean} \\ \midrule
 ETS / Theta \textit{(listón)} & estadístico, por serie & \textit{\factEtsFadMean--\factThetaFadMean} \\
@@ -3171,7 +3172,7 @@ independientes}, variando la inicialización de pesos sobre la configuración ga
 resultado es \textbf{muy estable}: BiTCN promedia MASE $=\factBitcnDffMean$ con desviación
 $0.0006$ (intervalo de confianza del $95$\,\% $[0.121,\,0.123]$), por debajo, de forma descriptiva, de la
 media del naïve-1. En FAD, AutoBiTCN
-promedia $\factAutobitcnFadMean$ con desviación $0.005$ (intervalo $[0.155,\,0.168]$), por debajo
+promedia $\factAutobitcnFadMean$ con desviación $0.005$ (intervalo $[0.156,\,0.169]$), por debajo
 del par ETS-Theta; su extremo inferior queda bajo el naïve-1 ($\factNaiveOneFadMean$), pero su
 media queda por encima y la prueba de Diebold-Mariano favorece al paseo aleatorio. La variación
 a semilla fija refleja el no determinismo del acelerador, acotado por el propio intervalo. El
@@ -3251,11 +3252,11 @@ y la cobertura empírica del intervalo al $95$\,\% desciende de 0.97 a 0.88.}
 \rowcolor{uacjblue!15}
 \textbf{Horizonte $h$ (meses)} & \textbf{MASE} & \textbf{MAE (días)} & \textbf{Cobertura $95$\,\%} \\ \midrule
 1  & 0.053 & 22  & 0.97 \\
-2  & 0.107 & 59  & 0.96 \\
-3  & 0.204 & 85  & 0.93 \\
+2  & 0.108 & 59  & 0.96 \\
+3  & 0.205 & 85  & 0.93 \\
 6  & 0.328 & 133 & 0.93 \\
-9  & 0.507 & 216 & 0.93 \\
-12 & 0.628 & 257 & 0.88 \\ \midrule
+9  & 0.508 & 216 & 0.93 \\
+12 & 0.629 & 257 & 0.88 \\ \midrule
 \rowcolor{uacjyellow!25}
 \textbf{Global} & \textbf{\factProspMase} & \textbf{\factProspMaeDays} & \textbf{\factProspCovNineFive} \\ \bottomrule
 \end{tabular}
