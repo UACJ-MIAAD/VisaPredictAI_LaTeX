@@ -771,7 +771,9 @@ independiente de los boletines mostró que el lector omitía columnas de país c
 partido, abreviado o mal escrito en 21 boletines de 2004 a 2016. Se restauraron 380 celdas, con lo que
 el panel pasó de 28{,}511 a \factNObsFmt{} registros; ningún valor ya publicado cambió. Desde
 entonces, una compuerta exige que cada tabla, a partir de abril de 2005, contenga las mismas categorías
-en las cinco áreas de cargabilidad. Los resultados de la campaña retrospectiva se calcularon con el
+en las cinco áreas de cargabilidad. La misma revisión reclasificó 15 celdas de EB-5 (agosto de 2005, diciembre
+de 2006 y febrero de 2007), todas vigentes, que un guion partido en la etiqueta había llevado de EB5\_TEA a
+EB5\_RC; el total no cambia. Los resultados de la campaña retrospectiva se calcularon con el
 panel anterior: los 24 meses del hold-out no contienen celdas restauradas, pero sí las contiene una parte de
 la historia con la que se entrenaron los modelos.
 
@@ -1123,10 +1125,10 @@ retrogresiones. Derivado del censo automático del EDA.}
 \textbf{Avance med.~(d)} & \textbf{\%~congelado} & \textbf{Retros} \\
 \midrule
 % --- tab:eda_descriptiva: censo vintage 2027-01 (make_tex_tables.py) ---
-Familiar & FAD & 25 & 7\,014 & 97\,\% & 17 & 28\,\% & 126 \\
+Familiar & FAD & 25 & 7\,059 & 97\,\% & 17 & 28\,\% & 126 \\
 Familiar & DFF & 25 & 3\,265 & 96\,\% & 0 & 66\,\% & 2 \\
-Empleo & FAD & 80 & 3\,917 & 33\,\% & 0 & 39\,\% & 203 \\
-Empleo & DFF & 64 & 2\,333 & 39\,\% & 0 & 77\,\% & 58 \\
+Empleo & FAD & 80 & 3\,981 & 33\,\% & 0 & 39\,\% & 203 \\
+Empleo & DFF & 65 & 2\,335 & 39\,\% & 0 & 77\,\% & 58 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1360,16 +1362,16 @@ China F2A & 1.00 & $<$0.01 & 0.13 & 0.006 & diferenciar \\
 China F2B & 0.85 & $<$0.01 & 0.42 & $<$0.001 & diferenciar \\
 China F3 & 1.00 & $<$0.01 & 0.44 & 0.034 & diferenciar \\
 China F4 & 0.90 & $<$0.01 & 0.42 & 0.631 & diferenciar \\
-Filipinas F1 & 0.86 & $<$0.01 & 0.10 & 0.195 & diferenciar \\
-Filipinas F2A & 0.99 & $<$0.01 & 0.11 & 0.001 & diferenciar \\
-Filipinas F2B & 0.90 & $<$0.01 & 0.13 & 0.001 & diferenciar \\
-Filipinas F3 & 0.99 & $<$0.01 & 0.56 & $<$0.001 & diferenciar \\
-Filipinas F4 & 1.00 & $<$0.01 & 0.71 & 0.004 & diferenciar \\
-Resto del mundo F1 & 0.99 & $<$0.01 & 0.12 & 0.001 & diferenciar \\
-Resto del mundo F2A & 0.99 & $<$0.01 & 0.10 & 0.002 & diferenciar \\
-Resto del mundo F2B & 0.93 & $<$0.01 & 0.34 & $<$0.001 & diferenciar \\
-Resto del mundo F3 & 1.00 & $<$0.01 & 0.46 & 0.014 & diferenciar \\
-Resto del mundo F4 & 0.87 & $<$0.01 & 0.50 & 0.479 & diferenciar \\
+Filipinas F1 & 0.86 & $<$0.01 & 0.10 & 0.190 & diferenciar \\
+Filipinas F2A & 1.00 & $<$0.01 & 0.12 & 0.001 & diferenciar \\
+Filipinas F2B & 0.91 & $<$0.01 & 0.14 & 0.002 & diferenciar \\
+Filipinas F3 & 0.99 & $<$0.01 & 0.57 & $<$0.001 & diferenciar \\
+Filipinas F4 & 1.00 & $<$0.01 & 0.73 & 0.003 & diferenciar \\
+Resto del mundo F1 & 0.99 & $<$0.01 & 0.14 & $<$0.001 & diferenciar \\
+Resto del mundo F2A & 1.00 & $<$0.01 & 0.12 & 0.001 & diferenciar \\
+Resto del mundo F2B & 0.94 & $<$0.01 & 0.30 & $<$0.001 & diferenciar \\
+Resto del mundo F3 & 1.00 & $<$0.01 & 0.53 & 0.012 & diferenciar \\
+Resto del mundo F4 & 0.88 & $<$0.01 & 0.50 & 0.437 & diferenciar \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1382,7 +1384,7 @@ El censo panorámico (\hyperref[tab:eda_descriptiva]{Tabla~\ref*{tab:eda_descrip
 \hyperref[fig:eda_completitud]{Figura~\ref*{fig:eda_completitud}}) revela por qué el bloque de empleo requiere un
 tratamiento distinto: solo el $33$--$39$\,\% de sus celdas tiene fecha publicada
 (las categorías EB transitan con frecuencia a \textit{Current} o
-\textit{Unavailable}) y, cuando la hay, el congelamiento domina ($38$--$77$\,\% de
+\textit{Unavailable}) y, cuando la hay, el congelamiento domina ($39$--$77$\,\% de
 los meses sin movimiento, con avance mediano de cero días). Sus retrogresiones son
 además más frecuentes que las familiares (261 episodios contra 128) y de gran
 magnitud (\hyperref[fig:eda_retros]{Figura~\ref*{fig:eda_retros}}). Estas propiedades justifican la cobertura
@@ -3267,7 +3269,7 @@ y la cobertura empírica del intervalo al $95$\,\% desciende de 0.97 a 0.88.}
 \factLivePairsScoredFmt{} pronósticos servidos en vivo, la mayoría a horizontes de uno a tres meses: MAE de 178 días, MASE de 0.54 y
 cobertura del intervalo al $95$\,\% de 0.86 (intervalo de Wilson del $95$\,\%
 $[0.84,\,0.88]$, que supone pares independientes), por debajo del nominal. Por pares contra la sombra, el campeón FAD
-obtiene MASE 0.448 frente a 0.488 de naïve-1 (808 pares) y el campeón DFF 0.670 frente a 0.748
+obtiene MASE 0.451 frente a 0.491 de naïve-1 (808 pares) y el campeón DFF 0.670 frente a 0.747
 (526 pares; en DFF los pares incluyen dos versiones de la sombra: naïve-1 y la mediana de SARIMA, ETS y Theta). A un
 mes la sombra es mejor en ambas tablas, de dos a seis meses gana el campeón y más allá las
 muestras son todavía mínimas:
@@ -4670,9 +4672,9 @@ aportan 39 series cada una, para un total de \factNSeriesStructural{}.}
 \rowcolor{uacjblue!15}
 \textbf{Bloque} & \textbf{Categoría} & \textbf{Obs.} & \textbf{Bloque} & \textbf{Categoría} & \textbf{Obs.} \\ \midrule
 Familiar & F1  & 2{,}142 & Empleo & EB5            & 521 \\
-Familiar & F2A & 2{,}142 & Empleo & EB5\_TEA       & 771 \\
+Familiar & F2A & 2{,}142 & Empleo & EB5\_TEA       & 786 \\
 Familiar & F2B & 2{,}142 & Empleo & EB5\_PILOT     & 105 \\
-Familiar & F3  & 2{,}142 & Empleo & EB5\_RC        & 805 \\
+Familiar & F3  & 2{,}142 & Empleo & EB5\_RC        & 790 \\
 Familiar & F4  & 2{,}142 & Empleo & EB5\_NONRC     & 790 \\
 Empleo & EB1        & 2{,}146 & Empleo & EB5\_UNRESERVED & 570 \\
 Empleo & EB2        & 2{,}146 & Empleo & EB5\_RURAL      & 570 \\
