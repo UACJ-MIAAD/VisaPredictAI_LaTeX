@@ -766,6 +766,15 @@ Apéndice~A.5. La \hyperref[tab:censo_obtencion]{Tabla~\ref*{tab:censo_obtencion
 artefacto y por bloque; el censo de las observaciones con fecha por bloque y tabla se
 detalla más adelante, en la \hyperref[tab:eda_descriptiva]{Tabla~\ref*{tab:eda_descriptiva}}.
 
+La completitud se comprueba por mes y también por celda. En diciembre de 2026 una lectura
+independiente de los boletines mostró que el lector omitía columnas de país cuyo encabezado venía
+partido, abreviado o mal escrito en 21 boletines de 2004 a 2016. Se restauraron 380 celdas, con lo que
+el panel pasó de 28{,}511 a \factNObsFmt{} registros; ningún valor ya publicado cambió. Desde
+entonces, una compuerta exige que cada tabla, a partir de abril de 2005, contenga las mismas categorías
+en las cinco áreas de cargabilidad. Los resultados de la campaña retrospectiva se calcularon con el
+panel anterior: los 24 meses del hold-out no contienen celdas restauradas, pero sí las contiene una parte de
+la historia con la que se entrenaron los modelos.
+
 \begin{table}[htbp]
 \centering
 \footnotesize
@@ -780,10 +789,10 @@ Instantáneas HTML congeladas & 304 & \factNMonths{} meses únicos, más una rut
 Meses cubiertos por el panel & \factNMonths{} & De diciembre de 2001 a enero de 2027, sin meses faltantes \\
 Series estructurales & \factNSeriesStructural{} & Combinaciones observadas de 5 áreas de cargabilidad, 21 categorías y 2 tablas \\
 Registros del panel largo & \factNObsFmt{} & Nueve variables por registro \\
-Registros de la tabla FAD & 19{,}113 & \factNMonths{} meses (diciembre de 2001 a enero de 2027) \\
-Registros de la tabla DFF & 9{,}398 & 136 meses (la tabla existe desde octubre de 2015) \\
-Bloque de preferencia por empleo & 17{,}846 & 16 categorías (EB-1 a EB-5 con subcategorías) \\
-Bloque de preferencia familiar & 10{,}665 & 5 categorías (F1, F2A, F2B, F3 y F4) \\
+Registros de la tabla FAD & 19{,}486 & \factNMonths{} meses (diciembre de 2001 a enero de 2027) \\
+Registros de la tabla DFF & 9{,}405 & 136 meses (la tabla existe desde octubre de 2015) \\
+Bloque de preferencia por empleo & 18{,}181 & 16 categorías (EB-1 a EB-5 con subcategorías) \\
+Bloque de preferencia familiar & 10{,}710 & 5 categorías (F1, F2A, F2B, F3 y F4) \\
 Rangos de \textit{Diversity Visa} & \factDvNRowsFmt{} & Hecho separado del almacén; no es objetivo predictivo \\
 \bottomrule
 \end{tabular}
@@ -811,16 +820,17 @@ las celdas publicadas, invariantes verificadas y cobertura efectiva de las serie
 \toprule
 \rowcolor{uacjblue!15}
 \textbf{Indicador} & \textbf{Valor} & \textbf{Interpretación} \\ \midrule
-Celdas con régimen asignado & $>99.99$\,\% & 28{,}510 de \factNObsFmt{}: solo una celda quedó sin dato interpretable \\
-Observaciones con fecha ($e=F$) & \factNObsFFmt{} & 58.0\,\% del panel; único objetivo predictivo \\
-Observaciones \textit{Current} ($e=C$) & 11{,}356 & 39.8\,\%; categoría al corriente, sin fecha que pronosticar \\
-Observaciones \textit{Unavailable} ($e=U$) & 625 & 2.2\,\%; sin números disponibles ese mes \\
+Celdas con régimen asignado & $>99.99$\,\% & 28{,}890 de \factNObsFmt{}: solo una celda quedó sin dato interpretable \\
+Observaciones con fecha ($e=F$) & \factNObsFFmt{} & 57.6\,\% del panel; único objetivo predictivo \\
+Observaciones \textit{Current} ($e=C$) & 11{,}603 & 40.2\,\%; categoría al corriente, sin fecha que pronosticar \\
+Observaciones \textit{Unavailable} ($e=U$) & 647 & 2.2\,\%; sin números disponibles ese mes \\
 Observaciones sin dato (UNK) & 1 & Menos del 0.01\,\%; se conserva el valor crudo \\
 Fechas de prioridad imparseables & 0 & Guarda que detiene la construcción del panel \\
 Fechas de boletín imparseables & 0 & Guarda que detiene la construcción del panel \\
 Fechas anteriores a la época base $t_0$ & 0 & Guarda de época: delataría un error de siglo \\
 Filas duplicadas colapsadas & 0 & Deduplicación por preferencia de régimen \\
 Meses faltantes & 0 & Cobertura del 100\,\% a nivel de boletín \\
+Tablas con categorías desparejas entre áreas & 0 & Desde abril de 2005; compuerta por celda \\
 Saltos superiores a ocho años & 14 & Eventos administrativos reales; se conservan, no se recortan \\
 Series con al menos una fecha & \factNSeriesWithF{} & De \factNSeriesStructural{}; el resto permanece en $C$ o $U$ todo el periodo \\
 \bottomrule
@@ -4652,23 +4662,23 @@ la categoría de traductores), de modo que solo existen en una fracción de los 
 \footnotesize
 \caption[Catálogo de dimensiones observadas]{Categorías migratorias observadas en el panel,
 por bloque de preferencia, con su número de observaciones. Las cinco áreas de cargabilidad
-aportan entre 38 y 39 series cada una, para un total de \factNSeriesStructural{}.}
+aportan 39 series cada una, para un total de \factNSeriesStructural{}.}
 \label{tab:catalogo}
 \begin{tabular}{p{2.2cm}p{3.0cm}r p{2.2cm}p{3.1cm}r}
 \toprule
 \rowcolor{uacjblue!15}
 \textbf{Bloque} & \textbf{Categoría} & \textbf{Obs.} & \textbf{Bloque} & \textbf{Categoría} & \textbf{Obs.} \\ \midrule
-Familiar & F1  & 2{,}133 & Empleo & EB5            & 480 \\
-Familiar & F2A & 2{,}133 & Empleo & EB5\_TEA       & 729 \\
-Familiar & F2B & 2{,}133 & Empleo & EB5\_PILOT     & 105 \\
-Familiar & F3  & 2{,}133 & Empleo & EB5\_RC        & 805 \\
-Familiar & F4  & 2{,}133 & Empleo & EB5\_NONRC     & 790 \\
-Empleo & EB1        & 2{,}104 & Empleo & EB5\_UNRESERVED & 570 \\
-Empleo & EB2        & 2{,}104 & Empleo & EB5\_RURAL      & 570 \\
-Empleo & EB3        & 2{,}104 & Empleo & EB5\_HIGHUNEMP  & 570 \\
-Empleo & EB3\_OW    & 2{,}104 & Empleo & EB5\_INFRA      & 570 \\
-Empleo & EB4        & 2{,}104 & \multicolumn{2}{l}{\textbf{Total familiar}} & \textbf{10{,}665} \\
-Empleo & EB4\_RW    & 2{,}097 & \multicolumn{2}{l}{\textbf{Total empleo}}   & \textbf{17{,}846} \\
+Familiar & F1  & 2{,}142 & Empleo & EB5            & 521 \\
+Familiar & F2A & 2{,}142 & Empleo & EB5\_TEA       & 771 \\
+Familiar & F2B & 2{,}142 & Empleo & EB5\_PILOT     & 105 \\
+Familiar & F3  & 2{,}142 & Empleo & EB5\_RC        & 805 \\
+Familiar & F4  & 2{,}142 & Empleo & EB5\_NONRC     & 790 \\
+Empleo & EB1        & 2{,}146 & Empleo & EB5\_UNRESERVED & 570 \\
+Empleo & EB2        & 2{,}146 & Empleo & EB5\_RURAL      & 570 \\
+Empleo & EB3        & 2{,}146 & Empleo & EB5\_HIGHUNEMP  & 570 \\
+Empleo & EB3\_OW    & 2{,}146 & Empleo & EB5\_INFRA      & 570 \\
+Empleo & EB4        & 2{,}146 & \multicolumn{2}{l}{\textbf{Total familiar}} & \textbf{10{,}710} \\
+Empleo & EB4\_RW    & 2{,}139 & \multicolumn{2}{l}{\textbf{Total empleo}}   & \textbf{18{,}181} \\
 Empleo & EB4\_TRANS & 40      & \multicolumn{2}{l}{\textbf{Total panel}}    & \textbf{\factNObsFmt{}} \\
 \bottomrule
 \end{tabular}
