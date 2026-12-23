@@ -766,6 +766,15 @@ Apéndice~A.5. La \hyperref[tab:censo_obtencion]{Tabla~\ref*{tab:censo_obtencion
 artefacto y por bloque; el censo de las observaciones con fecha por bloque y tabla se
 detalla más adelante, en la \hyperref[tab:eda_descriptiva]{Tabla~\ref*{tab:eda_descriptiva}}.
 
+La completitud se comprueba por mes y también por celda. En diciembre de 2026 una lectura
+independiente de los boletines mostró que el lector omitía columnas de país cuyo encabezado venía
+partido, abreviado o mal escrito en 21 boletines de 2004 a 2016. Se restauraron 380 celdas, con lo que
+el panel pasó de 28{,}511 a \factNObsFmt{} registros; ningún valor ya publicado cambió. Desde
+entonces, una compuerta exige que cada tabla, a partir de abril de 2005, contenga las mismas categorías
+en las cinco áreas de cargabilidad. Los resultados de la campaña retrospectiva se calcularon con el
+panel anterior: los 24 meses del hold-out no contienen celdas restauradas, pero sí las contiene una parte de
+la historia con la que se entrenaron los modelos.
+
 \begin{table}[htbp]
 \centering
 \footnotesize
@@ -780,10 +789,10 @@ Instantáneas HTML congeladas & 304 & \factNMonths{} meses únicos, más una rut
 Meses cubiertos por el panel & \factNMonths{} & De diciembre de 2001 a enero de 2027, sin meses faltantes \\
 Series estructurales & \factNSeriesStructural{} & Combinaciones observadas de 5 áreas de cargabilidad, 21 categorías y 2 tablas \\
 Registros del panel largo & \factNObsFmt{} & Nueve variables por registro \\
-Registros de la tabla FAD & 19{,}113 & \factNMonths{} meses (diciembre de 2001 a enero de 2027) \\
-Registros de la tabla DFF & 9{,}398 & 136 meses (la tabla existe desde octubre de 2015) \\
-Bloque de preferencia por empleo & 17{,}846 & 16 categorías (EB-1 a EB-5 con subcategorías) \\
-Bloque de preferencia familiar & 10{,}665 & 5 categorías (F1, F2A, F2B, F3 y F4) \\
+Registros de la tabla FAD & 19{,}486 & \factNMonths{} meses (diciembre de 2001 a enero de 2027) \\
+Registros de la tabla DFF & 9{,}405 & 136 meses (la tabla existe desde octubre de 2015) \\
+Bloque de preferencia por empleo & 18{,}181 & 16 categorías (EB-1 a EB-5 con subcategorías) \\
+Bloque de preferencia familiar & 10{,}710 & 5 categorías (F1, F2A, F2B, F3 y F4) \\
 Rangos de \textit{Diversity Visa} & \factDvNRowsFmt{} & Hecho separado del almacén; no es objetivo predictivo \\
 \bottomrule
 \end{tabular}
@@ -811,16 +820,17 @@ las celdas publicadas, invariantes verificadas y cobertura efectiva de las serie
 \toprule
 \rowcolor{uacjblue!15}
 \textbf{Indicador} & \textbf{Valor} & \textbf{Interpretación} \\ \midrule
-Celdas con régimen asignado & $>99.99$\,\% & 28{,}510 de \factNObsFmt{}: solo una celda quedó sin dato interpretable \\
-Observaciones con fecha ($e=F$) & \factNObsFFmt{} & 58.0\,\% del panel; único objetivo predictivo \\
-Observaciones \textit{Current} ($e=C$) & 11{,}356 & 39.8\,\%; categoría al corriente, sin fecha que pronosticar \\
-Observaciones \textit{Unavailable} ($e=U$) & 625 & 2.2\,\%; sin números disponibles ese mes \\
+Celdas con régimen asignado & $>99.99$\,\% & 28{,}890 de \factNObsFmt{}: solo una celda quedó sin dato interpretable \\
+Observaciones con fecha ($e=F$) & \factNObsFFmt{} & 57.6\,\% del panel; único objetivo predictivo \\
+Observaciones \textit{Current} ($e=C$) & 11{,}603 & 40.2\,\%; categoría al corriente, sin fecha que pronosticar \\
+Observaciones \textit{Unavailable} ($e=U$) & 647 & 2.2\,\%; sin números disponibles ese mes \\
 Observaciones sin dato (UNK) & 1 & Menos del 0.01\,\%; se conserva el valor crudo \\
 Fechas de prioridad imparseables & 0 & Guarda que detiene la construcción del panel \\
 Fechas de boletín imparseables & 0 & Guarda que detiene la construcción del panel \\
 Fechas anteriores a la época base $t_0$ & 0 & Guarda de época: delataría un error de siglo \\
 Filas duplicadas colapsadas & 0 & Deduplicación por preferencia de régimen \\
 Meses faltantes & 0 & Cobertura del 100\,\% a nivel de boletín \\
+Tablas con categorías desparejas entre áreas & 0 & Desde abril de 2005; compuerta por celda \\
 Saltos superiores a ocho años & 14 & Eventos administrativos reales; se conservan, no se recortan \\
 Series con al menos una fecha & \factNSeriesWithF{} & De \factNSeriesStructural{}; el resto permanece en $C$ o $U$ todo el periodo \\
 \bottomrule
@@ -1225,7 +1235,7 @@ pero sí debe tolerar sin degradarse.
 \centering
 \includegraphics[width=\textwidth]{eda3_g04_retros.pdf}
 \caption[Cronología de las retrogresiones del panel]{Las \factNRetroEvents{} retrogresiones del panel
-completo (2001--2026): cada punto es un mes en que la fecha de una serie retrocedió;
+completo (2001--2027): cada punto es un mes en que la fecha de una serie retrocedió;
 el tamaño es proporcional a la magnitud. Se anotan los cinco episodios mayores.}
 \label{fig:eda_retros}
 \end{figure}
@@ -1448,21 +1458,21 @@ IN & F2A & 0.994 & 0.000 & 0.334 & 0.988 & $+0.146$ & 1 \\
 IN & F2B & 0.998 & 0.011 & 0.288 & 0.990 & $+0.159$ & 1 \\
 IN & F3 & 0.991 & 0.000 & 0.366 & 0.984 & $+0.024$ & 1 \\
 IN & F4 & 0.993 & 0.000 & 0.336 & 0.988 & $-0.062$ & 1 \\
-MX & F1 & 0.939 & 0.224 & 0.400 & 0.961 & $+0.043$ & 2 \\
+MX & F1 & 0.940 & 0.226 & 0.400 & 0.961 & $+0.043$ & 2 \\
 MX & F2A & 0.995 & 0.027 & 0.322 & 0.989 & $+0.133$ & 1 \\
 MX & F2B & 0.997 & 0.000 & 0.354 & 0.985 & $+0.082$ & 2 \\
 MX & F3 & 0.886 & 0.184 & 0.430 & 0.924 & $-0.141$ & 1 \\
 MX & F4 & 0.948 & 0.000 & 0.403 & 0.973 & $-0.019$ & 1 \\
 PH & F1 & 0.991 & 0.000 & 0.250 & 0.991 & $+0.116$ & 1 \\
-PH & F2A & 0.994 & 0.000 & 0.334 & 0.988 & $+0.146$ & 1 \\
-PH & F2B & 0.995 & 0.022 & 0.276 & 0.991 & $+0.156$ & 1 \\
+PH & F2A & 0.994 & 0.000 & 0.334 & 0.988 & $+0.145$ & 1 \\
+PH & F2B & 0.995 & 0.019 & 0.276 & 0.991 & $+0.156$ & 1 \\
 PH & F3 & 0.970 & 0.073 & 0.331 & 0.982 & $+0.075$ & 1 \\
 PH & F4 & 0.997 & 0.000 & 0.326 & 0.988 & $+0.202$ & 1 \\
-RoW & F1 & 0.991 & 0.000 & 0.320 & 0.987 & $+0.211$ & 1 \\
+RoW & F1 & 0.991 & 0.000 & 0.320 & 0.987 & $+0.210$ & 1 \\
 RoW & F2A & 0.994 & 0.000 & 0.334 & 0.988 & $+0.146$ & 1 \\
-RoW & F2B & 0.998 & 0.011 & 0.288 & 0.990 & $+0.175$ & 1 \\
-RoW & F3 & 0.990 & 0.000 & 0.366 & 0.984 & $+0.025$ & 1 \\
-RoW & F4 & 0.995 & 0.000 & 0.364 & 0.985 & $-0.133$ & 1 \\
+RoW & F2B & 0.998 & 0.011 & 0.288 & 0.990 & $+0.174$ & 1 \\
+RoW & F3 & 0.990 & 0.000 & 0.366 & 0.984 & $+0.024$ & 1 \\
+RoW & F4 & 0.995 & 0.000 & 0.364 & 0.985 & $-0.132$ & 1 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1487,21 +1497,21 @@ IN & F2A & 67 & 0.000 & $-3.40$ & 33.2 \\
 IN & F2B & 31 & 0.000 & $-2.27$ & 66.7 \\
 IN & F3 & 53 & 0.000 & $+5.89$ & 101.2 \\
 IN & F4 & 56 & 0.000 & $-3.12$ & 49.7 \\
-MX & F1 & 74 & 0.000 & $-2.63$ & 100.7 \\
+MX & F1 & 73 & 0.000 & $-2.63$ & 100.9 \\
 MX & F2A & 80 & 0.000 & $-5.36$ & 72.2 \\
 MX & F2B & 68 & 0.000 & $+1.16$ & 20.6 \\
 MX & F3 & 67 & 0.000 & $-4.84$ & 80.5 \\
 MX & F4 & 66 & 0.000 & $-3.42$ & 80.5 \\
-PH & F1 & 78 & 0.000 & $-6.27$ & 58.0 \\
-PH & F2A & 65 & 0.000 & $-3.40$ & 33.2 \\
-PH & F2B & 61 & 0.000 & $-4.06$ & 67.3 \\
+PH & F1 & 83 & 0.000 & $-6.27$ & 58.0 \\
+PH & F2A & 65 & 0.000 & $-3.39$ & 33.2 \\
+PH & F2B & 62 & 0.000 & $-4.06$ & 67.3 \\
 PH & F3 & 78 & 0.000 & $+0.89$ & 49.1 \\
 PH & F4 & 64 & 0.000 & $-6.86$ & 96.6 \\
-RoW & F1 & 57 & 0.000 & $-3.62$ & 46.5 \\
+RoW & F1 & 57 & 0.000 & $-3.61$ & 46.5 \\
 RoW & F2A & 67 & 0.000 & $-3.40$ & 33.2 \\
-RoW & F2B & 30 & 0.000 & $-2.37$ & 69.6 \\
-RoW & F3 & 54 & 0.000 & $+5.89$ & 101.1 \\
-RoW & F4 & 53 & 0.000 & $-0.29$ & 53.8 \\
+RoW & F2B & 29 & 0.000 & $-2.36$ & 69.3 \\
+RoW & F3 & 52 & 0.000 & $+5.88$ & 101.0 \\
+RoW & F4 & 54 & 0.000 & $-0.28$ & 53.8 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1509,7 +1519,7 @@ RoW & F4 & 53 & 0.000 & $-0.29$ & 53.8 \\
 \paragraph{Lectura de las \hyperref[tab:features_estructura]{Tablas~\ref*{tab:features_estructura}} y~\ref{tab:features_anomalias}.} El panel
 presenta tendencia fuerte: la fuerza $F_T$ supera 0.99 en la mayoría de
 las series; entre las menores se encuentran MX/F3 con $F_T=0.886$, MX/F1 con
-$0.939$ y MX/F4 con $0.948$. La fuerza de
+$0.940$ y MX/F4 con $0.948$. La fuerza de
 estacionalidad $F_S$ es prácticamente nula en todo el panel ($F_S < 0.23$, con muchas
 series exactamente en 0). Esta descripción no demuestra ausencia de estacionalidad
 ni explica por sí sola las diferencias predictivas entre SARIMA y ARIMA. La autocorrelación de
@@ -1534,7 +1544,7 @@ frente a la estacionalidad.}
 
 \subsubsection{Cambios de régimen frente a anomalías puntuales}
 
-El conteo de la columna ``Atípicos'' (28--84) proviene de un $z$-score robusto por
+El conteo de la columna ``Atípicos'' (27--83) proviene de un $z$-score robusto por
 punto y, por sí solo, confunde dos fenómenos distintos. Un diagnóstico de mayor nivel
 los separa: por un lado, los \textbf{cambios de régimen} (desplazamientos estructurales
 duraderos) se detectan con el algoritmo PELT (\textit{Pruned Exact Linear Time})
@@ -3066,7 +3076,7 @@ agrupamiento y normalización por serie, en campañas \textbf{multi-semilla} con
 hiperparámetros por arquitectura, ejecutadas en una \textbf{unidad de procesamiento gráfico (\textit{Graphics Processing Unit}, GPU) en la nube} (instancia efímera
 NVIDIA A10G); el Apéndice~A.4 documenta la infraestructura reproducible y extiende la
 evaluación a horizontes de hasta cinco años. En la campaña causal, las configuraciones globales
-re-derivadas (cinco semillas) quedan entre $0.175$ y $0.18$ en FAD
+re-derivadas (cinco semillas) quedan entre $0.176$ y $0.182$ en FAD
 (\hyperref[tab:global_deep]{Tabla~\ref*{tab:global_deep}}), a la altura de los mejores modelos por serie, y la
 \textbf{optimización con la arquitectura en el espacio de búsqueda} (búsqueda única con parada
 temprana, sin tocar el conjunto reservado, y la ganadora reentrenada con cinco semillas) lleva a
@@ -3083,7 +3093,8 @@ TimesNet y TimeMixer se exploraron en campañas previas y no se re-derivaron, po
 DeepAR diverge numéricamente y también se omite. MASE del conjunto reservado; el listón
 parsimonioso es ETS/Theta $=\factEtsFadMean$--$\factThetaFadMean$ y el piso ingenuo es el naïve-1
 ($\factNaiveOneFadMean$). El mejor profundo optimizado queda por debajo del listón parsimonioso pero
-por encima del piso (validación multi-semilla más abajo).}
+por encima del piso (validación multi-semilla más abajo). Las filas profundas se recalcularon con el
+panel corregido; ETS, Theta y naïve-1 conservan los valores sellados de la campaña.}
 \label{tab:global_deep}
 % MASE de vp_model.eval_neuralforecast.eval_global_deep('FAD') restringida a las variantes del tar
 % sellado de la campaña causal (camp_levels, camp_diff, camp_diffls, camp_auto; cinco semillas),
@@ -3093,12 +3104,12 @@ por encima del piso (validación multi-semilla más abajo).}
 \toprule
 \rowcolor{uacjblue!15}
 \textbf{Modelo / configuración} & \textbf{Técnica} & \textbf{\shortstack{MASE\\reservado}} \\ \midrule
-PatchTST & global, nivel & 0.175 \\
-BiTCN & global, diferencia & 0.178 \\
-BiTCN & + norma por serie & 0.179 \\
-TiDE & global, diferencia & 0.180 \\
-N-HiTS & global, nivel & 0.180 \\
-AutoTiDE & + optimización (arquitectura, Optuna) & 0.162 \\ \midrule
+PatchTST & global, nivel & 0.176 \\
+BiTCN & global, diferencia & 0.180 \\
+BiTCN & + norma por serie & 0.180 \\
+TiDE & global, diferencia & 0.181 \\
+N-HiTS & global, nivel & 0.182 \\
+AutoTiDE & + optimización (arquitectura, Optuna) & 0.163 \\ \midrule
 \rowcolor{uacjyellow!25}
 AutoBiTCN & + optimización (arquitectura, Optuna) & \textbf{\factAutobitcnFadMean} \\ \midrule
 ETS / Theta \textit{(listón)} & estadístico, por serie & \textit{\factEtsFadMean--\factThetaFadMean} \\
@@ -3161,7 +3172,7 @@ independientes}, variando la inicialización de pesos sobre la configuración ga
 resultado es \textbf{muy estable}: BiTCN promedia MASE $=\factBitcnDffMean$ con desviación
 $0.0006$ (intervalo de confianza del $95$\,\% $[0.121,\,0.123]$), por debajo, de forma descriptiva, de la
 media del naïve-1. En FAD, AutoBiTCN
-promedia $\factAutobitcnFadMean$ con desviación $0.005$ (intervalo $[0.155,\,0.168]$), por debajo
+promedia $\factAutobitcnFadMean$ con desviación $0.005$ (intervalo $[0.156,\,0.169]$), por debajo
 del par ETS-Theta; su extremo inferior queda bajo el naïve-1 ($\factNaiveOneFadMean$), pero su
 media queda por encima y la prueba de Diebold-Mariano favorece al paseo aleatorio. La variación
 a semilla fija refleja el no determinismo del acelerador, acotado por el propio intervalo. El
@@ -3241,11 +3252,11 @@ y la cobertura empírica del intervalo al $95$\,\% desciende de 0.97 a 0.88.}
 \rowcolor{uacjblue!15}
 \textbf{Horizonte $h$ (meses)} & \textbf{MASE} & \textbf{MAE (días)} & \textbf{Cobertura $95$\,\%} \\ \midrule
 1  & 0.053 & 22  & 0.97 \\
-2  & 0.107 & 59  & 0.96 \\
-3  & 0.204 & 85  & 0.93 \\
+2  & 0.108 & 59  & 0.96 \\
+3  & 0.205 & 85  & 0.93 \\
 6  & 0.328 & 133 & 0.93 \\
-9  & 0.507 & 216 & 0.93 \\
-12 & 0.628 & 257 & 0.88 \\ \midrule
+9  & 0.508 & 216 & 0.93 \\
+12 & 0.629 & 257 & 0.88 \\ \midrule
 \rowcolor{uacjyellow!25}
 \textbf{Global} & \textbf{\factProspMase} & \textbf{\factProspMaeDays} & \textbf{\factProspCovNineFive} \\ \bottomrule
 \end{tabular}
@@ -4652,23 +4663,23 @@ la categoría de traductores), de modo que solo existen en una fracción de los 
 \footnotesize
 \caption[Catálogo de dimensiones observadas]{Categorías migratorias observadas en el panel,
 por bloque de preferencia, con su número de observaciones. Las cinco áreas de cargabilidad
-aportan entre 38 y 39 series cada una, para un total de \factNSeriesStructural{}.}
+aportan 39 series cada una, para un total de \factNSeriesStructural{}.}
 \label{tab:catalogo}
 \begin{tabular}{p{2.2cm}p{3.0cm}r p{2.2cm}p{3.1cm}r}
 \toprule
 \rowcolor{uacjblue!15}
 \textbf{Bloque} & \textbf{Categoría} & \textbf{Obs.} & \textbf{Bloque} & \textbf{Categoría} & \textbf{Obs.} \\ \midrule
-Familiar & F1  & 2{,}133 & Empleo & EB5            & 480 \\
-Familiar & F2A & 2{,}133 & Empleo & EB5\_TEA       & 729 \\
-Familiar & F2B & 2{,}133 & Empleo & EB5\_PILOT     & 105 \\
-Familiar & F3  & 2{,}133 & Empleo & EB5\_RC        & 805 \\
-Familiar & F4  & 2{,}133 & Empleo & EB5\_NONRC     & 790 \\
-Empleo & EB1        & 2{,}104 & Empleo & EB5\_UNRESERVED & 570 \\
-Empleo & EB2        & 2{,}104 & Empleo & EB5\_RURAL      & 570 \\
-Empleo & EB3        & 2{,}104 & Empleo & EB5\_HIGHUNEMP  & 570 \\
-Empleo & EB3\_OW    & 2{,}104 & Empleo & EB5\_INFRA      & 570 \\
-Empleo & EB4        & 2{,}104 & \multicolumn{2}{l}{\textbf{Total familiar}} & \textbf{10{,}665} \\
-Empleo & EB4\_RW    & 2{,}097 & \multicolumn{2}{l}{\textbf{Total empleo}}   & \textbf{17{,}846} \\
+Familiar & F1  & 2{,}142 & Empleo & EB5            & 521 \\
+Familiar & F2A & 2{,}142 & Empleo & EB5\_TEA       & 771 \\
+Familiar & F2B & 2{,}142 & Empleo & EB5\_PILOT     & 105 \\
+Familiar & F3  & 2{,}142 & Empleo & EB5\_RC        & 805 \\
+Familiar & F4  & 2{,}142 & Empleo & EB5\_NONRC     & 790 \\
+Empleo & EB1        & 2{,}146 & Empleo & EB5\_UNRESERVED & 570 \\
+Empleo & EB2        & 2{,}146 & Empleo & EB5\_RURAL      & 570 \\
+Empleo & EB3        & 2{,}146 & Empleo & EB5\_HIGHUNEMP  & 570 \\
+Empleo & EB3\_OW    & 2{,}146 & Empleo & EB5\_INFRA      & 570 \\
+Empleo & EB4        & 2{,}146 & \multicolumn{2}{l}{\textbf{Total familiar}} & \textbf{10{,}710} \\
+Empleo & EB4\_RW    & 2{,}139 & \multicolumn{2}{l}{\textbf{Total empleo}}   & \textbf{18{,}181} \\
 Empleo & EB4\_TRANS & 40      & \multicolumn{2}{l}{\textbf{Total panel}}    & \textbf{\factNObsFmt{}} \\
 \bottomrule
 \end{tabular}
