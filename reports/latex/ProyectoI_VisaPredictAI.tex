@@ -1301,7 +1301,7 @@ un control Auto-ARIMA (§2.2).
 \includegraphics[width=0.92\textwidth]{eda3_g05_brecha.pdf}
 \caption[Brecha FAD-DFF por serie]{Atraso vigente por serie según la tabla que se
 mire, en el boletín más reciente: cada segmento une el atraso bajo DFF (presentación)
-con el atraso bajo FAD (acción final), para las series con ambas tablas publicadas.}
+con el atraso bajo FAD (acción final), para las series con ambas tablas publicadas. El título cuenta meses completos.}
 \label{fig:eda_brecha}
 \end{figure}
 
@@ -1328,9 +1328,9 @@ esencial: \factStationarityDifference{} series exigen diferenciación, \factStat
 discrepan) y \textbf{ninguna} es estacionaria en nivel: el panel es integrado de
 orden~1 sin excepciones. La \hyperref[tab:eda_estacionariedad]{Tabla~\ref*{tab:eda_estacionariedad}} reporta el censo para
 las 25 series piloto. Ljung-Box a rezago 12 sobre los
-incrementos observados, sin regularizar la malla, rechaza el ruido blanco en la mayoría; con 24
-rezagos sobre la serie regularizada el rechazo es unánime. Las dos lecturas son complementarias y
-confirman estructura temporal aprovechable tras la diferenciación.
+incrementos observados, sin regularizar la malla, rechaza el ruido blanco al 5\,\% en 22 de las 25; con 24
+rezagos sobre los niveles de la serie regularizada el rechazo es unánime, como corresponde a una serie con tendencia.
+La estructura aprovechable tras la diferenciación se apoya en la primera lectura.
 
 \begin{table}[htbp]
 \centering
@@ -1482,7 +1482,7 @@ RoW & F4 & 0.995 & 0.000 & 0.364 & 0.985 & $-0.132$ & 1 \\
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption[Anomalías y forma de las series]{Anomalías y forma de la distribución de los avances. Atípicos: residuos STL con $|z|>3$; LB$\,p$: p-valor de Ljung-Box (H0 ruido blanco); asimetría y curtosis de los avances mensuales.}
+\caption[Anomalías y forma de las series]{Anomalías y forma de la distribución de los avances. Atípicos: residuos STL con $|z|>3$; LB$\,p$: p-valor de Ljung-Box sobre los niveles (H0 ruido blanco); asimetría y curtosis de exceso de los avances mensuales, con los huecos de la serie completados.}
 \label{tab:features_anomalias}
 \begin{tabular}{llcccc}
 \toprule
@@ -1529,8 +1529,8 @@ nivel ACF1 ronda 0.98 a 0.99 (persistencia alta, coherente con la tendencia), y 
 orden de diferenciación es $d=1$ salvo dos series mexicanas que requieren $d=2$. La
 \hyperref[fig:eda_features]{Figura~\ref*{fig:eda_features}} visualiza las diferencias entre series en estos dos
 descriptores, con predominio de tendencia frente a estacionalidad. En cuanto a anomalías y
-forma, Ljung-Box (24 rezagos) rechaza el ruido blanco en las 25 series ($p < 0.001$ en todas):
-hay estructura temporal que un modelo puede aprovechar. La distribución de los avances es
+forma, Ljung-Box (24 rezagos) aplicado a los niveles rechaza el ruido blanco en las 25 series ($p < 0.001$ en todas),
+lo esperable con esta tendencia. Sobre los incrementos la señal es menor: a rezago 12 lo rechaza en 22 de las 25 al 5\,\%. La distribución de los avances es
 marcadamente no gaussiana: la asimetría es mayoritariamente negativa (las retrogresiones
 generan colas izquierdas) y la curtosis de exceso es extrema (entre 20.6 y 101.2), lo que señala eventos
 atípicos frecuentes.
@@ -1692,9 +1692,9 @@ mixtas &
 \hyperref[tab:eda_estacionariedad]{Tabla~\ref*{tab:eda_estacionariedad}} &
 Integración de orden uno: se modela la primera diferencia ($d=1$; $d=2$ en dos series
 mexicanas) \\
-Estructura aprovechable tras diferenciar: Ljung-Box rechaza el ruido blanco en las 25 series
+Estructura aprovechable tras diferenciar: Ljung-Box a rezago 12 rechaza el ruido blanco al 5\,\% en 22 de las 25 series
 piloto &
-\hyperref[tab:features_anomalias]{Tabla~\ref*{tab:features_anomalias}}, \hyperref[fig:eda_acf]{Figura~\ref*{fig:eda_acf}} &
+\hyperref[fig:eda_acf]{Figura~\ref*{fig:eda_acf}} &
 Los modelos autorregresivos tienen señal; el orden se orienta con la autocorrelación de la serie
 diferenciada \\
 Avances asimétricos y de cola pesada (asimetría negativa en 20 de las 25 series, curtosis de
